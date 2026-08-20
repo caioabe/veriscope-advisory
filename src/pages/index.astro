@@ -10,8 +10,10 @@ import {
 	CALENDLY_URL,
 	CONTACT_EMAIL,
 	differentials,
+	faqs,
 	process,
 	services,
+	SITE_DEFINITION,
 	stats,
 } from "../data/site";
 
@@ -24,7 +26,7 @@ const labelClass =
 <Layout>
 	<div class="min-h-screen bg-background">
 		<Header />
-		<main>
+		<main id="conteudo">
 			<section id="top" class="relative overflow-hidden pt-36 pb-24 lg:pt-48 lg:pb-32">
 				<div
 					class="pointer-events-none absolute top-24 right-0 bottom-0 hidden w-px bg-border lg:top-28 lg:block lg:right-[12%]"
@@ -38,9 +40,11 @@ const labelClass =
 						>
 							Precisão que se traduz em confiança regulatória.
 						</h1>
-						<p class="mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-							Consultoria independente em Compliance, PLD/FTP e Prevenção a Crimes Financeiros —
-							com o rigor técnico de uma Big Four e a agilidade de uma boutique.
+						<p
+							data-aeo-definition
+							class="mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg"
+						>
+							{SITE_DEFINITION}
 						</p>
 						<div class="mt-10 flex flex-col gap-3 sm:flex-row">
 							<Button href="#contato">Agendar uma conversa inicial</Button>
@@ -164,7 +168,7 @@ const labelClass =
 				</div>
 			</section>
 
-			<section class="border-t border-border bg-card py-24 lg:py-32">
+			<section id="diferenciais" class="border-t border-border bg-card py-24 lg:py-32">
 				<div class="mx-auto max-w-6xl px-6 lg:px-8">
 					<div class="reveal">
 						<SectionLabel index="05">Diferenciais</SectionLabel>
@@ -189,11 +193,47 @@ const labelClass =
 				</div>
 			</section>
 
+			<section id="faq" class="border-t border-border py-24 lg:py-32" aria-labelledby="faq-heading">
+				<div class="mx-auto max-w-6xl px-6 lg:px-8">
+					<div class="reveal">
+						<SectionLabel index="06">Perguntas frequentes</SectionLabel>
+						<h2
+							id="faq-heading"
+							class="mt-8 max-w-2xl font-display text-3xl leading-tight text-primary sm:text-4xl"
+						>
+							Respostas diretas sobre a Veriscope.
+						</h2>
+						<AccentRule />
+					</div>
+					<div class="mt-10 max-w-3xl">
+						{
+							faqs.map((faq) => (
+								<details class="group reveal border-t border-border py-6 last:border-b">
+									<summary class="flex cursor-pointer items-start justify-between gap-6 text-left">
+										<h3 class="font-display text-lg leading-snug text-primary">{faq.question}</h3>
+										<span
+											class="mt-1 shrink-0 font-mono text-sm text-accent"
+											aria-hidden="true"
+										>
+											<span class="group-open:hidden">+</span>
+											<span class="hidden group-open:inline">−</span>
+										</span>
+									</summary>
+									<p class="faq-answer mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+										{faq.answer}
+									</p>
+								</details>
+							))
+						}
+					</div>
+				</div>
+			</section>
+
 			<section id="contato" class="border-t border-border py-24 lg:py-32">
 				<div class="mx-auto max-w-6xl px-6 lg:px-8">
 					<div class="grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-24">
 						<div class="reveal">
-							<SectionLabel index="06">Contato</SectionLabel>
+							<SectionLabel index="07">Contato</SectionLabel>
 							<h2 class="mt-8 font-display text-3xl leading-[1.2] text-primary sm:text-4xl">
 								Vamos conversar sobre o seu risco regulatório.
 							</h2>
@@ -202,7 +242,8 @@ const labelClass =
 								pode ajudar.
 							</p>
 							<AccentRule class="mt-10" />
-							<dl class="mt-8 space-y-5 font-mono text-[11px] tracking-[0.14em] uppercase">
+							<address class="mt-8 not-italic">
+							<dl class="space-y-5 font-mono text-[11px] tracking-[0.14em] uppercase">
 								<div>
 									<dt class="text-muted-foreground">E-mail</dt>
 									<dd class="mt-2">
@@ -225,6 +266,7 @@ const labelClass =
 									</dd>
 								</div>
 							</dl>
+							</address>
 						</div>
 						<div class="reveal">
 							<form
@@ -235,7 +277,14 @@ const labelClass =
 								<div class="grid gap-6 sm:grid-cols-2">
 									<div>
 										<label class={labelClass} for="name">Nome</label>
-										<input class={inputClass} id="name" name="name" type="text" maxlength="255" />
+										<input
+											class={inputClass}
+											id="name"
+											name="name"
+											type="text"
+											autocomplete="name"
+											maxlength="255"
+										/>
 										<p data-error-for="name" class="mt-2 hidden text-xs text-destructive"></p>
 									</div>
 									<div>
@@ -245,6 +294,7 @@ const labelClass =
 											id="email"
 											name="email"
 											type="email"
+											autocomplete="email"
 											maxlength="255"
 										/>
 										<p data-error-for="email" class="mt-2 hidden text-xs text-destructive"></p>
@@ -258,6 +308,7 @@ const labelClass =
 											id="company"
 											name="company"
 											type="text"
+											autocomplete="organization"
 											maxlength="255"
 										/>
 										<p data-error-for="company" class="mt-2 hidden text-xs text-destructive"></p>

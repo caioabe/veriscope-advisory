@@ -9,7 +9,7 @@ const { tone = "default" } = Astro.props;
 const titleClass = tone === "light" ? "text-ink-foreground" : "text-primary";
 ---
 
-<a href="#top" class="flex items-center gap-3">
+<a href="/" class="flex items-center gap-3" aria-label="Veriscope Advisory — início">
 	<Logo tone={tone} />
 	<span class="flex flex-col leading-none">
 		<span class:list={["font-display text-lg tracking-[0.22em]", titleClass]}>VERISCOPE</span>

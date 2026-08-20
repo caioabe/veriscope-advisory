@@ -12,7 +12,7 @@ import { nav } from "../data/site";
 		class="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-6 py-4 lg:px-8"
 	>
 		<Brand />
-		<nav class="hidden items-center gap-9 lg:flex">
+		<nav class="hidden items-center gap-8 lg:flex" aria-label="Principal">
 			{
 				nav.map((item) => (
 					<a
@@ -73,7 +73,7 @@ import { nav } from "../data/site";
 		</button>
 	</div>
 	<div id="mobile-menu" class="hidden border-t border-border bg-background lg:hidden">
-		<nav class="mx-auto flex max-w-6xl flex-col px-6 py-2">
+		<nav class="mx-auto flex max-w-6xl flex-col px-6 py-2" aria-label="Principal">
 			{
 				nav.map((item) => (
 					<a

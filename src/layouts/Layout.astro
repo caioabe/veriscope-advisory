@@ -1,51 +1,94 @@
 ---
 import "../styles/global.css";
-import { jsonLd } from "../data/site";
+import {
+	jsonLd,
+	OG_IMAGE_ALT,
+	OG_IMAGE_HEIGHT,
+	OG_IMAGE_PATH,
+	OG_IMAGE_WIDTH,
+	SITE_DESCRIPTION,
+	SITE_LANGUAGE,
+	SITE_LOCALE,
+	SITE_NAME,
+	SITE_TITLE,
+	SITE_URL,
+} from "../data/site";
 
 interface Props {
 	title?: string;
 	description?: string;
 }
 
-const title =
-	Astro.props.title ??
-	"Veriscope Advisory — Consultoria em Compliance, PLD/FTP e AML no Brasil";
-const description =
-	Astro.props.description ??
-	"Consultoria independente em compliance, PLD/FTP e prevenção a crimes financeiros. Auditoria de PLD/CFT, estruturação de programas, diagnóstico de gap e Fractional CCO.";
-
-const canonical = new URL(Astro.url.pathname, Astro.site).toString();
-const ogImage = new URL("/og.png", Astro.site).toString();
+const title = Astro.props.title ?? SITE_TITLE;
+const description = Astro.props.description ?? SITE_DESCRIPTION;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE_URL).toString();
+const ogImage = new URL(OG_IMAGE_PATH, Astro.site ?? SITE_URL).toString();
+const sitemapUrl = new URL("/sitemap-index.xml", Astro.site ?? SITE_URL).toString();
 ---
 
 <!doctype html>
-<html lang="pt-BR">
+<html lang={SITE_LANGUAGE}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="color-scheme" content="light" />
+		<meta name="theme-color" content="#1B2230" />
+		<meta name="referrer" content="strict-origin-when-cross-origin" />
+		<meta name="format-detection" content="telephone=no" />
+		<meta
+			name="robots"
+			content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+		/>
+		<meta
+			name="googlebot"
+			content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+		/>
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 		<link rel="icon" href="/favicon.png" type="image/png" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<link rel="canonical" href={canonical} />
+		<link rel="alternate" hreflang={SITE_LANGUAGE} href={canonical} />
+		<link rel="alternate" hreflang="x-default" href={canonical} />
+		<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM feed" />
+		<link rel="sitemap" type="application/xml" href={sitemapUrl} />
 		<title>{title}</title>
-		<meta name="author" content="Veriscope Advisory" />
+		<meta name="application-name" content={SITE_NAME} />
+		<meta name="apple-mobile-web-app-title" content={SITE_NAME} />
+		<meta name="author" content={SITE_NAME} />
+		<meta name="publisher" content={SITE_NAME} />
 		<meta name="description" content={description} />
+		<meta name="geo.region" content="BR" />
+		<meta property="og:locale" content={SITE_LOCALE} />
+		<meta property="og:site_name" content={SITE_NAME} />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:type" content="website" />
 		<meta property="og:url" content={canonical} />
 		<meta property="og:image" content={ogImage} />
+		<meta property="og:image:alt" content={OG_IMAGE_ALT} />
+		<meta property="og:image:type" content="image/png" />
+		<meta property="og:image:width" content={String(OG_IMAGE_WIDTH)} />
+		<meta property="og:image:height" content={String(OG_IMAGE_HEIGHT)} />
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={ogImage} />
+		<meta name="twitter:image:alt" content={OG_IMAGE_ALT} />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
 		<link
 			href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Montserrat:wght@300;400;500;600&display=swap"
 			rel="stylesheet"
 		/>
-		<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+		<script type="application/ld+json" set:html={JSON.stringify(jsonLd(canonical))} />
 	</head>
 	<body>
+		<a
+			href="#conteudo"
+			class="bg-accent text-accent-foreground sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:text-sm"
+		>
+			Ir para o conteúdo
+		</a>
 		<slot />
 		<script src="../scripts/site.ts"></script>
 	</body>
