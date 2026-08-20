@@ -1,0 +1,30 @@
+---
+import Brand from "./Brand.astro";
+import { CONTACT_EMAIL, LINKEDIN_URL } from "../data/site";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-ink py-14 text-ink-foreground">
+	<div class="mx-auto max-w-6xl px-6 lg:px-8">
+		<div class="flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
+			<Brand tone="light" />
+			<div class="flex items-center gap-6 font-mono text-[11px] tracking-[0.16em] uppercase">
+				<a
+					href={LINKEDIN_URL}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="text-ink-foreground/60 transition-colors hover:text-accent">LinkedIn</a
+				>
+				<a
+					href={`mailto:${CONTACT_EMAIL}`}
+					class="text-ink-foreground/60 transition-colors hover:text-accent">E-mail</a
+				>
+			</div>
+		</div>
+		<div class="mt-10 h-px w-full bg-accent/40"></div>
+		<p class="mt-6 font-mono text-[10px] tracking-[0.14em] text-ink-foreground/45 uppercase">
+			© {year} Veriscope Advisory. Todos os direitos reservados.
+		</p>
+	</div>
+</footer>

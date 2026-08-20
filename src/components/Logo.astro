@@ -1,0 +1,21 @@
+---
+interface Props {
+	class?: string;
+	tone?: "default" | "light";
+}
+
+const { class: className = "h-8 w-8 shrink-0", tone = "default" } = Astro.props;
+const stroke = tone === "light" ? "var(--ink-foreground)" : "var(--ink)";
+---
+
+<svg
+	viewBox="0 0 40 44"
+	class={className}
+	role="img"
+	aria-label="Veriscope Advisory"
+	fill="none"
+>
+	<path d="M5 9 L16.5 35" stroke={stroke} stroke-width="2.4" stroke-linecap="square"></path>
+	<path d="M16.5 35 L35 3" stroke={stroke} stroke-width="2.4" stroke-linecap="square"></path>
+	<circle cx="16.5" cy="37.8" r="2.6" fill="var(--bronze)"></circle>
+</svg>

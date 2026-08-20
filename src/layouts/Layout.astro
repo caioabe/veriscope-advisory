@@ -1,0 +1,52 @@
+---
+import "../styles/global.css";
+import { jsonLd } from "../data/site";
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const title =
+	Astro.props.title ??
+	"Veriscope Advisory — Consultoria em Compliance, PLD/FTP e AML no Brasil";
+const description =
+	Astro.props.description ??
+	"Consultoria independente em compliance, PLD/FTP e prevenção a crimes financeiros. Auditoria de PLD/CFT, estruturação de programas, diagnóstico de gap e Fractional CCO.";
+
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const ogImage = new URL("/og.png", Astro.site).toString();
+---
+
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" href="/favicon.png" type="image/png" />
+		<link rel="canonical" href={canonical} />
+		<title>{title}</title>
+		<meta name="author" content="Veriscope Advisory" />
+		<meta name="description" content={description} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={ogImage} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImage} />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Montserrat:wght@300;400;500;600&display=swap"
+			rel="stylesheet"
+		/>
+		<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+	</head>
+	<body>
+		<slot />
+		<script src="../scripts/site.ts"></script>
+	</body>
+</html>

@@ -1,0 +1,18 @@
+---
+import Logo from "./Logo.astro";
+
+interface Props {
+	tone?: "default" | "light";
+}
+
+const { tone = "default" } = Astro.props;
+const titleClass = tone === "light" ? "text-ink-foreground" : "text-primary";
+---
+
+<a href="#top" class="flex items-center gap-3">
+	<Logo tone={tone} />
+	<span class="flex flex-col leading-none">
+		<span class:list={["font-display text-lg tracking-[0.22em]", titleClass]}>VERISCOPE</span>
+		<span class="mt-1 font-mono text-[9px] tracking-[0.42em] text-accent uppercase">Advisory</span>
+	</span>
+</a>

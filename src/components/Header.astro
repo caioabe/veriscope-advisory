@@ -1,0 +1,93 @@
+---
+import Brand from "./Brand.astro";
+import Button from "./Button.astro";
+import { nav } from "../data/site";
+---
+
+<header
+	id="site-header"
+	class="fixed inset-x-0 top-0 z-50 bg-transparent transition-colors duration-300"
+>
+	<div
+		class="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-6 py-4 lg:px-8"
+	>
+		<Brand />
+		<nav class="hidden items-center gap-9 lg:flex">
+			{
+				nav.map((item) => (
+					<a
+						href={item.href}
+						class="text-[13px] font-normal tracking-wide text-primary/75 transition-colors hover:text-accent"
+					>
+						{item.label}
+					</a>
+				))
+			}
+			<Button href="#contato" variant="outline" class="px-5 py-2.5 text-[11px]">
+				Agendar Conversa
+			</Button>
+		</nav>
+		<button
+			id="menu-toggle"
+			type="button"
+			aria-label="Abrir menu"
+			aria-expanded="false"
+			aria-controls="mobile-menu"
+			class="justify-self-end p-2 text-primary lg:hidden"
+		>
+			<svg
+				data-icon="open"
+				xmlns="http://www.w3.org/2000/svg"
+				width="24"
+				height="24"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				class="h-5 w-5"
+				aria-hidden="true"
+			>
+				<path d="M4 5h16"></path>
+				<path d="M4 12h16"></path>
+				<path d="M4 19h16"></path>
+			</svg>
+			<svg
+				data-icon="close"
+				xmlns="http://www.w3.org/2000/svg"
+				width="24"
+				height="24"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				class="hidden h-5 w-5"
+				aria-hidden="true"
+			>
+				<path d="M18 6 6 18"></path>
+				<path d="m6 6 12 12"></path>
+			</svg>
+		</button>
+	</div>
+	<div id="mobile-menu" class="hidden border-t border-border bg-background lg:hidden">
+		<nav class="mx-auto flex max-w-6xl flex-col px-6 py-2">
+			{
+				nav.map((item) => (
+					<a
+						href={item.href}
+						data-close-menu
+						class="border-b border-border/60 py-4 text-sm tracking-wide text-primary/80"
+					>
+						{item.label}
+					</a>
+				))
+			}
+			<Button href="#contato" class="my-5" data-close-menu>
+				Agendar Conversa
+			</Button>
+		</nav>
+	</div>
+</header>

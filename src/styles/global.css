@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+:root {
+	--radius: 0rem;
+	--background: oklch(98.2% 0.004 91.4);
+	--foreground: oklch(21.41% 0.0363 262.4);
+	--ink: oklch(21.41% 0.0363 262.4);
+	--ink-foreground: oklch(98.2% 0.004 91.4);
+	--card: oklch(100% 0 0);
+	--card-foreground: oklch(21.41% 0.0363 262.4);
+	--popover: oklch(100% 0 0);
+	--popover-foreground: oklch(21.41% 0.0363 262.4);
+	--primary: oklch(21.41% 0.0363 262.4);
+	--primary-foreground: oklch(98.2% 0.004 91.4);
+	--secondary: oklch(96% 0.004 91.4);
+	--secondary-foreground: oklch(21.41% 0.0363 262.4);
+	--muted: oklch(95% 0.004 91.4);
+	--muted-foreground: oklch(55.1% 0.0234 264.4);
+	--accent: oklch(63.03% 0.0867 73.4);
+	--accent-foreground: oklch(21.41% 0.0363 262.4);
+	--bronze: oklch(63.03% 0.0867 73.4);
+	--bronze-foreground: oklch(21.41% 0.0363 262.4);
+	--destructive: oklch(57.7% 0.245 27.325);
+	--destructive-foreground: oklch(98.4% 0.003 247.858);
+	--border: oklch(88% 0.006 91.4);
+	--input: oklch(88% 0.006 91.4);
+	--ring: oklch(63.03% 0.0867 73.4 / 0.5);
+}
+
+@theme inline {
+	--font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+	--font-display: "Cinzel", Georgia, ui-serif, serif;
+	--font-mono: "IBM Plex Mono", ui-monospace, monospace;
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-ink: var(--ink);
+	--color-ink-foreground: var(--ink-foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-bronze: var(--bronze);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	--color-destructive: var(--destructive);
+	--color-destructive-foreground: var(--destructive-foreground);
+	--radius-lg: var(--radius);
+	--radius-md: var(--radius);
+	--radius-sm: var(--radius);
+}
+
+@layer base {
+	* {
+		border-color: var(--border);
+	}
+
+	html {
+		scroll-behavior: smooth;
+	}
+
+	body {
+		font-family: var(--font-sans);
+		background-color: var(--background);
+		color: var(--foreground);
+	}
+}
+
+.reveal {
+	opacity: 0;
+	transform: translateY(16px);
+	transition:
+		opacity 0.7s ease-out,
+		transform 0.7s ease-out;
+}
+
+.reveal.is-visible {
+	opacity: 1;
+	transform: none;
+}
