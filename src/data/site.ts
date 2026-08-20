@@ -1,6 +1,6 @@
 export const CONTACT_EMAIL = "contato@veriscopeadvisory.com";
 export const CALENDLY_URL = "https://calendly.com/";
-export const LINKEDIN_URL = "https://www.linkedin.com/";
+export const LINKEDIN_URL = "https://www.linkedin.com/in/gu-ferreira/";
 
 export const nav = [
 	{ label: "Sobre", href: "#sobre" },
@@ -95,5 +95,6 @@ export const jsonLd = {
 		"@type": "Person",
 		name: "Gustavo Caldas Ferreira",
 		jobTitle: "Compliance & AML Advisor, CAMS",
+		sameAs: "https://www.linkedin.com/in/gu-ferreira/",
 	},
 };
