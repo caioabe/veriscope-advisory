@@ -3,8 +3,8 @@ export const CALENDLY_URL = "https://calendly.com/";
 export const LINKEDIN_URL = "https://www.linkedin.com/";
 
 export const nav = [
-	{ label: "Serviços", href: "#servicos" },
 	{ label: "Sobre", href: "#sobre" },
+	{ label: "Serviços", href: "#servicos" },
 	{ label: "Como Funciona", href: "#processo" },
 	{ label: "Contato", href: "#contato" },
 ] as const;
